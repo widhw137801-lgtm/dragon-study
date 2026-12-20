@@ -1,0 +1,12 @@
+{
+  "name":"Dragon Study · 龙娘学习伴侣",
+  "short_name":"龙娘学习",
+  "description":"温柔陪伴你的学习监督助手",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f4efff",
+  "theme_color":"#7666a8",
+  "orientation":"portrait",
+  "icons":[]
+}

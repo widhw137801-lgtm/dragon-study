@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#7666a8">
+  <meta name="description" content="温柔陪伴你的学习监督助手">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Dragon Study · 龙娘学习伴侣</title>
+  <style>
+    :root{--ink:#302b3d;--muted:#81798e;--purple:#7666a8;--lav:#eee9fa;--pink:#f8e6ef;--mint:#e5f3ed;--paper:#fffdfd;--line:#eee8f1;--shadow:0 10px 30px #51436a12}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(90deg,#f7f3ffeb,#f7f3ffb8),url("assets/dragon-bg.png") center top/cover fixed;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif;min-height:100vh}
+    button,input,select{font:inherit} button{cursor:pointer;border:0}
+    .wrap{max-width:720px;margin:auto;padding:16px 14px 42px;position:relative}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 2px 16px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#d8cafa,#f7dce9);display:grid;place-items:center;font-size:27px;box-shadow:var(--shadow)}
+    h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:2px}.pill{background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:99px;color:var(--muted);font-size:12px}
+    .hero{background:linear-gradient(110deg,#ffffffdf,#f5edffba);border:1px solid #ffffffb0;border-radius:24px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;box-shadow:var(--shadow)}
+    .hero h2{font-size:20px;margin:0 0 7px}.hero p{font-size:13px;color:#6f657c;margin:0;line-height:1.6}.mascot{font-size:58px;filter:drop-shadow(0 5px 6px #8d78a333)}
+    .tabs{display:flex;gap:7px;overflow:auto;padding:13px 0 5px}.tab{white-space:nowrap;background:#ffffffdf;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:9px 14px;font-size:13px}.tab.active{background:var(--purple);color:white;border-color:var(--purple)}
+    .panel{display:none}.panel.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .card{background:#fffffff0;border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow)}
+    .metric-label{font-size:12px;color:var(--muted)}.metric{font-size:25px;font-weight:750;margin-top:4px}.metric small{font-size:12px;font-weight:500;color:var(--muted)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.section-title h3{font-size:16px;margin:0}.tiny{font-size:12px;color:var(--muted)}
+    .progress{height:9px;background:#eeeaf1;border-radius:20px;overflow:hidden;margin:10px 0 5px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#8b78c1,#e5a8c3);border-radius:20px;width:0;transition:width .25s}
+    .task{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task input{width:19px;height:19px;accent-color:var(--purple)}.task-main{flex:1;min-width:0}.task-name{font-weight:650;font-size:14px}.task-meta{font-size:11px;color:var(--muted);margin-top:3px}.task.done .task-name{text-decoration:line-through;color:#aaa}
+    .btn{background:var(--purple);color:#fff;border-radius:13px;padding:11px 15px;font-weight:650;font-size:13px}.btn.soft{background:var(--lav);color:#5f518a}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--muted)}.btn.warn{background:var(--pink);color:#925c75}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.full{width:100%}
+    .timer{text-align:center;padding:20px 12px}.clock{font-size:58px;letter-spacing:1px;font-weight:750;font-variant-numeric:tabular-nums;color:#5e5284;margin:8px 0}.timer-mode{font-size:12px;color:var(--muted)}.timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    input[type=text],input[type=number],select{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);outline-color:#a99bd0}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid .wide{grid-column:1/-1}
+    .quote{background:var(--mint);border-radius:15px;padding:13px;font-size:13px;line-height:1.6;color:#547364;margin-top:12px}
+    .history-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.history-item:last-child{border:0}
+    .empty{font-size:13px;color:var(--muted);padding:15px 2px;text-align:center}
+    footer{text-align:center;color:#9a91a4;font-size:11px;padding:22px 0 0}
+    @media(min-width:600px){.wrap{padding:22px}.hero{padding:22px}.mascot{font-size:72px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">🐉</div><div><h1>Dragon Study</h1><div class="sub">龙娘学习伴侣 · 慢慢来，也是在前进</div></div></div>
+    <span class="pill" id="todayLabel">今天</span>
+  </header>
+
+  <section class="hero">
+    <div><h2 id="greeting">今天也一起加油！</h2><p id="encouragement">先从一个小任务开始吧。不需要一下子做到完美。</p></div>
+    <div class="mascot" aria-label="龙娘吉祥物">🐲</div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="home">今日计划</button>
+    <button class="tab" data-tab="focus">专注计时</button>
+    <button class="tab" data-tab="stats">学习记录</button>
+    <button class="tab" data-tab="settings">设置</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="home">
+      <div class="grid">
+        <div class="card"><div class="metric-label">今日专注</div><div class="metric"><span id="todayMinutes">0</span><small> 分钟</small></div></div>
+        <div class="card"><div class="metric-label">任务完成</div><div class="metric"><span id="doneCount">0</span><small> / <span id="taskCount">0</span></small></div></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><strong style="font-size:14px">今日目标进度</strong><span class="tiny" id="goalText">0 / 180 分钟</span></div>
+        <div class="progress"><span id="goalBar"></span></div>
+        <div class="tiny" id="goalPercent">0% 完成</div>
+      </div>
+      <div class="section-title"><h3>今天要做的事</h3><button class="btn soft" id="showAdd">＋ 添加任务</button></div>
+      <div class="card" id="taskList"></div>
+      <div class="quote" id="dailyQuote">「不必追赶别人，今天比昨天多前进一步就很好。」</div>
+    </section>
+
+    <section class="panel" id="focus">
+      <div class="card timer">
+        <div class="timer-mode" id="timerMode">专注时段 · 25 分钟</div>
+        <div class="clock" id="clock">25:00</div>
+        <div class="tiny" id="timerHint">准备好后，按下开始吧。</div>
+        <div class="timer-actions" style="margin-top:17px">
+          <button class="btn" id="startTimer">开始专注</button>
+          <button class="btn soft" id="pauseTimer">暂停</button>
+          <button class="btn ghost" id="resetTimer">重置</button>
+        </div>
+        <div class="row" style="justify-content:center;margin-top:17px">
+          <button class="btn soft" data-duration="25">25 分钟</button>
+          <button class="btn soft" data-duration="50">50 分钟</button>
+          <button class="btn soft" data-duration="5">休息 5 分钟</button>
+        </div>
+      </div>
+      <div class="quote">小提示：专注期间可以把手机放远一点。计时完成后，记得起来活动、喝点水。</div>
+    </section>
+
+    <section class="panel" id="stats">
+      <div class="grid">
+        <div class="card"><div class="metric-label">累计专注</div><div class="metric" id="totalMinutes">0<small> 分钟</small></div></div>
+        <div class="card"><div class="metric-label">连续学习天数</div><div class="metric" id="streak">0<small> 天</small></div></div>
+      </div>
+      <div class="card"><strong style="font-size:14px">最近学习记录</strong><div id="historyList" style="margin-top:8px"></div></div>
+      <div class="quote">记录不是为了责备自己，而是帮助你看见一点一滴的进步。</div>
+    </section>
+
+    <section class="panel" id="settings">
+      <div class="card">
+        <strong style="font-size:14px">每日专注目标</strong>
+        <div class="row" style="margin-top:10px"><input type="number" id="goalInput" min="15" max="720" step="15" value="180"><span class="tiny">分钟</span><button class="btn" id="saveGoal">保存</button></div>
+        <div class="tiny" style="margin-top:7px">建议根据学校作业和休息安排设置，不需要每天都追求极限。</div>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <strong style="font-size:14px">温柔提醒</strong>
+        <p class="tiny">允许通知后，当你打开软件时可以设置学习提醒。浏览器关闭或系统限制后台运行时，提醒可能无法准时送达。</p>
+        <button class="btn soft full" id="notifyBtn">开启通知权限</button>
+        <div class="tiny" id="notifyStatus" style="margin-top:8px">尚未检查通知权限</div>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <strong style="font-size:14px">数据管理</strong>
+        <p class="tiny">学习任务和记录保存在当前设备的浏览器中。清除浏览器数据可能会删除记录。</p>
+        <button class="btn ghost full" id="exportBtn">导出学习记录（JSON）</button>
+      </div>
+    </section>
+  </main>
+  <footer>Dragon Study · 温柔陪伴，稳步前进</footer>
+</div>
+
+<dialog id="addDialog" style="border:0;border-radius:20px;padding:20px;width:min(92vw,420px);box-shadow:0 20px 70px #33234433">
+  <h3 style="margin:0 0 14px">添加学习任务</h3>
+  <div class="formgrid">
+    <div class="wide"><input id="newTaskName" type="text" maxlength="48" placeholder="例如：完成数学数列练习"></div>
+    <select id="newSubject"><option>数学</option><option>物理</option><option>化学</option><option>英语</option><option>其他</option></select>
+    <input id="newTaskMinutes" type="number" min="5" max="300" value="30" aria-label="预计分钟">
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:15px"><button class="btn ghost" id="cancelAdd">取消</button><button class="btn" id="addTask">添加</button></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const defaultState=()=>({goal:180,tasks:[
+  {id:1,name:'数学：选择性必修二',subject:'数学',minutes:60,done:false},
+  {id:2,name:'物理：选择性必修一',subject:'物理',minutes:60,done:false},
+  {id:3,name:'化学：拓展学习',subject:'化学',minutes:30,done:false}
+],days:{},nextId:4});
+let state;
+try{state=JSON.parse(localStorage.getItem('dragonStudyState'))||defaultState()}catch{state=defaultState()}
+function save(){localStorage.setItem('dragonStudyState',JSON.stringify(state));render()}
+function dayData(){if(!state.days[today()])state.days[today()]={minutes:0,sessions:0};return state.days[today()]}
+function render(){
+  const d=dayData(), done=state.tasks.filter(t=>t.done).length, total=state.tasks.length;
+  $('#todayMinutes').textContent=d.minutes;$('#doneCount').textContent=done;$('#taskCount').textContent=total;
+  $('#goalText').textContent=`${d.minutes} / ${state.goal} 分钟`;
+  const pct=Math.min(100,Math.round(d.minutes/state.goal*100));$('#goalBar').style.width=pct+'%';$('#goalPercent').textContent=pct+'% 完成';
+  $('#taskList').innerHTML=state.tasks.length?state.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><div class="task-main"><div class="task-name">${escapeHtml(t.name)}</div><div class="task-meta">${escapeHtml(t.subject)} · 预计 ${t.minutes} 分钟</div></div><button class="btn ghost" data-delete="${t.id}" aria-label="删除任务">删除</button></div>`).join(''):'<div class="empty">今天还没有任务，添加一个小目标吧。</div>';
+  $('#totalMinutes').innerHTML=Object.values(state.days).reduce((a,x)=>a+x.minutes,0)+'<small> 分钟</small>';
+  $('#streak').innerHTML=calcStreak()+'<small> 天</small>';
+  const entries=Object.entries(state.days).filter(([,v])=>v.minutes>0).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,10);
+  $('#historyList').innerHTML=entries.length?entries.map(([date,v])=>`<div class="history-item"><span>${date}</span><strong>${v.minutes} 分钟 · ${v.sessions} 轮</strong></div>`).join(''):'<div class="empty">完成第一轮专注后，这里就会出现记录。</div>';
+  $('#goalInput').value=state.goal;$('#todayLabel').textContent=new Date().toLocaleDateString('zh-CN',{month:'numeric',day:'numeric',weekday:'short'});
+  $('#greeting').textContent=new Date().getHours()<12?'早上好，今天也一起加油！':new Date().getHours()<18?'下午好，慢慢进入状态吧！':'晚上好，给今天留一点专注时间吧！';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calcStreak(){let n=0,dt=new Date();if(!state.days[today()]?.minutes)dt.setDate(dt.getDate()-1);for(;;){const key=dt.toLocaleDateString('en-CA');if((state.days[key]?.minutes||0)<=0)break;n++;dt.setDate(dt.getDate()-1);if(n>365)break}return n}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')}));
+$('#showAdd').onclick=()=>$('#addDialog').showModal();$('#cancelAdd').onclick=()=>$('#addDialog').close();
+$('#addTask').onclick=()=>{const name=$('#newTaskName').value.trim();if(!name)return;state.tasks.push({id:state.nextId++,name,subject:$('#newSubject').value,minutes:Math.max(5,Number($('#newTaskMinutes').value)||30),done:false});$('#newTaskName').value='';$('#addDialog').close();save()};
+$('#taskList').addEventListener('change',e=>{if(e.target.dataset.task){const t=state.tasks.find(x=>x.id===Number(e.target.dataset.task));if(t){t.done=e.target.checked;save()}}});
+$('#taskList').addEventListener('click',e=>{if(e.target.dataset.delete){state.tasks=state.tasks.filter(t=>t.id!==Number(e.target.dataset.delete));save()}});
+$('#saveGoal').onclick=()=>{state.goal=Math.min(720,Math.max(15,Number($('#goalInput').value)||180));save()};
+let duration=25*60,remaining=duration,interval=null,isBreak=false;
+function clock(){const m=Math.floor(remaining/60),s=remaining%60;$('#clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function setDuration(min,br=false){pause();isBreak=br;duration=min*60;remaining=duration;$('#timerMode').textContent=(br?'休息时段':'专注时段')+' · '+min+' 分钟';$('#timerHint').textContent=br?'休息一下，补充水分吧。':'准备好后，按下开始吧。';clock()}
+function pause(){if(interval){clearInterval(interval);interval=null}}
+$('#startTimer').onclick=()=>{if(interval)return;$('#timerHint').textContent='专注进行中，慢慢来！';interval=setInterval(()=>{remaining--;clock();if(remaining<=0){pause();if(!isBreak){const d=dayData();d.minutes+=Math.round(duration/60);d.sessions++;save();$('#timerHint').textContent='这一轮完成啦！做得很好，休息一下吧。';notify('专注完成啦！','辛苦了，起来活动一下吧。')}else{$('#timerHint').textContent='休息结束，可以开始下一轮啦。';notify('休息结束','准备好再开始下一轮吧。')}}},1000)};
+$('#pauseTimer').onclick=()=>{pause();$('#timerHint').textContent='已暂停，准备好时继续。'};
+$('#resetTimer').onclick=()=>{pause();remaining=duration;clock();$('#timerHint').textContent='计时已重置。'};
+document.querySelectorAll('[data-duration]').forEach(b=>b.onclick=()=>setDuration(Number(b.dataset.duration),Number(b.dataset.duration)===5));
+function notify(title,body){if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body})}
+$('#notifyBtn').onclick=async()=>{if(!('Notification'in window)){$('#notifyStatus').textContent='当前浏览器不支持通知。';return}const p=await Notification.requestPermission();$('#notifyStatus').textContent=p==='granted'?'通知权限已开启。计时结束时可收到提醒。': '通知权限未开启。你仍然可以正常使用计时器。'};
+$('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dragon-study-records.json';a.click();URL.revokeObjectURL(url)};
+if('Notification'in window)$('#notifyStatus').textContent='当前权限：'+Notification.permission;
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();clock();
+</script>
+</body></html>
